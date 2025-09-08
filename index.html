@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Mariesss LLC – Wake Up & Get Your Money Honey</title>
   <link rel="stylesheet" href="styles.css"/>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;600;700&family=Crimson+Text:wght@400;600&display=swap" rel="stylesheet">
 </head>
 <body>
 
@@ -27,6 +27,8 @@
       <li><a href="#shop">Shop</a></li>
       <li><a href="#collabs">Collabs</a></li>
       <li><a href="#services">Services</a></li>
+      <li><a href="#events">Events</a></li>
+      <li><a href="#brand-shoot">Brand Shoot</a></li>
       <li><a href="#about">About</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
@@ -51,15 +53,19 @@
       <div class="raindrop"></div>
       <div class="raindrop"></div>
     </div>
-    <div class="hero__text">
-      <h1>Welcome to <strong>Mariesss LLC</strong></h1>
-      <p class="hero-intro">Blending bold lifestyle, creativity, and entrepreneurship through custom merch, curated picks, and brand collaborations.</p>
-      
-      <div class="hero__cta">
-        <a href="#shop" class="btn">Shop Merch</a>
-        <a href="#services" class="btn btn--outline">Our Services</a>
+    <div class="hero__container">
+      <div class="hero__image">
+        <img src="images/2.jpg" alt="Mariesss LLC">
       </div>
-
+      <div class="hero__text">
+        <h1>Welcome to<br><strong>Mariesss LLC</strong></h1>
+        <p class="hero-intro">Blending bold lifestyle, creativity, and entrepreneurship through custom merch, curated picks, and brand collaborations.</p>
+        
+        <div class="hero__cta">
+          <a href="#shop" class="btn">Shop Merch</a>
+          <a href="#services" class="btn btn--outline">Our Services</a>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -73,7 +79,7 @@
           <img src="images/3.jpg" alt="Mariesss Shot Glass">
         </div>
         <div class="card-content">
-          <h3>Clear Glass Shot Glass</h3>
+          <h3>Clear Shot Glass – Party Drinkware</h3>
           <p>Clear glass shot glass perfect for parties</p>
           <button class="buy-now-btn">Buy Now</button>
         </div>
@@ -112,12 +118,26 @@
 
   <!-- SECTION 3 – Collaborations -->
   <section id="collabs" class="section collabs">
-    <h2 class="animate-title">Past Collaborations</h2>
-    <div class="grid logos">
-      <img src="images/6.png" alt="Brand Logo 1"/>
-      <img src="images/7.png" alt="Brand Logo 2"/>
-      <img src="images/8.png" alt="Brand Logo 3"/>
-      <img src="images/9.png" alt="Brand Logo 4"/>
+    <h2 class="animate-title" style="color: var(--light);">Past Collaborations</h2>
+    <div class="logos-container">
+      <div class="logos">
+        <img src="images/logo (1).png" alt="Brand Logo 1"/>
+        <img src="images/logo (2).png" alt="Brand Logo 2"/>
+        <img src="images/logo (3).png" alt="Brand Logo 3"/>
+        <img src="images/logo (4).png" alt="Brand Logo 4"/>
+        <img src="images/logo (1).png" alt="Brand Logo 1"/>
+        <img src="images/logo (2).png" alt="Brand Logo 2"/>
+        <img src="images/logo (3).png" alt="Brand Logo 3"/>
+        <img src="images/logo (4).png" alt="Brand Logo 4"/>
+        <img src="images/logo (1).png" alt="Brand Logo 1"/>
+        <img src="images/logo (2).png" alt="Brand Logo 2"/>
+        <img src="images/logo (3).png" alt="Brand Logo 3"/>
+        <img src="images/logo (4).png" alt="Brand Logo 4"/>
+        <img src="images/logo (1).png" alt="Brand Logo 1"/>
+        <img src="images/logo (2).png" alt="Brand Logo 2"/>
+        <img src="images/logo (3).png" alt="Brand Logo 3"/>
+        <img src="images/logo (4).png" alt="Brand Logo 4"/>
+      </div>
     </div>
 
   </section>
@@ -153,8 +173,171 @@
     </div>
   </section>
 
+  <!-- SECTION 5 – Events -->
+  <section id="events" class="section events">
+    <h2 class="animate-title" style="color: var(--light);">Events</h2>
 
-  <!-- SECTION 6 – About -->
+    <div class="events-grid">
+      <div class="event-item" onclick="openVideoModal('images/event (1).mp4')">
+        <video autoplay muted loop>
+          <source src="images/event (1).mp4" type="video/mp4">
+        </video>
+        <div class="event-caption">
+          <h3>Valentines Shoot</h3>
+        </div>
+      </div>
+      
+      <div class="event-item" onclick="openVideoModal('images/event (2).mp4')">
+        <video autoplay muted loop>
+          <source src="images/event (2).mp4" type="video/mp4">
+        </video>
+        <div class="event-caption">
+          <h3>Halloween Shoot</h3>
+        </div>
+      </div>
+      
+      <div class="event-item" onclick="openVideoModal('images/event (3).mp4')">
+        <video autoplay muted loop>
+          <source src="images/event (3).mp4" type="video/mp4">
+        </video>
+        <div class="event-caption">
+          <h3>Brunch & Brands</h3>
+        </div>
+      </div>
+      
+      <div class="event-item" onclick="openVideoModal('images/event (4).mp4')">
+        <video autoplay muted loop>
+          <source src="images/event (4).mp4" type="video/mp4">
+        </video>
+        <div class="event-caption">
+          <h3>Fall Shoot</h3>
+        </div>
+      </div>
+      
+      <div class="event-item" onclick="openVideoModal('images/event (5).mp4')">
+        <video autoplay muted loop>
+          <source src="images/event (5).mp4" type="video/mp4">
+        </video>
+        <div class="event-caption">
+          <h3>Ghouls Night</h3>
+        </div>
+      </div>
+      
+      <div class="event-item" onclick="openVideoModal('images/event (6).mp4')">
+        <video autoplay muted loop>
+          <source src="images/event (6).mp4" type="video/mp4">
+        </video>
+        <div class="event-caption">
+          <h3>Sweets</h3>
+        </div>
+      </div>
+      
+      <div class="event-item" onclick="openVideoModal('images/event (7).mp4')">
+        <video autoplay muted loop>
+          <source src="images/event (7).mp4" type="video/mp4">
+        </video>
+        <div class="event-caption">
+          <h3>Girls Night</h3>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Video Modal -->
+  <div id="videoModal" class="video-modal">
+    <div class="modal-content">
+      <span class="close-btn" onclick="closeVideoModal()">&times;</span>
+      <video id="modalVideo" controls>
+        <source src="" type="video/mp4">
+      </video>
+    </div>
+  </div>
+
+  <!-- SECTION 6 – Brand Shoot -->
+  <section id="brand-shoot" class="section brand-shoot">
+    <h2 class="animate-title">Brand Shoot</h2>
+    <div class="brand-shoot-container">
+      <div class="brand-shoot-buttons">
+        <button class="brand-btn active" data-target="makeup-gallery">Makeup</button>
+        <button class="brand-btn" data-target="nails-gallery">Nails</button>
+        <button class="brand-btn" data-target="hair-gallery">Hair</button>
+      </div>
+      <div class="brand-shoot-gallery">
+        <!-- Makeup images (default) -->
+        <div id="makeup-gallery" class="brand-gallery active">
+          <div class="brand-image">
+            <img src="images/makeup (1).png" alt="Makeup 1">
+          </div>
+          <div class="brand-image">
+            <img src="images/makeup (2).png" alt="Makeup 2">
+          </div>
+          <div class="brand-image">
+            <img src="images/makeup (3).png" alt="Makeup 3">
+          </div>
+          <div class="brand-image">
+            <img src="images/makeup (4).png" alt="Makeup 4">
+          </div>
+          <div class="brand-image">
+            <img src="images/makeup (5).png" alt="Makeup 5">
+          </div>
+          <div class="brand-image">
+            <img src="images/makeup (6).png" alt="Makeup 6">
+          </div>
+          <div class="brand-image">
+            <img src="images/makeup (7).png" alt="Makeup 7">
+          </div>
+          <div class="brand-image">
+            <img src="images/makeup (8).png" alt="Makeup 8">
+          </div>
+          <div class="brand-image">
+            <img src="images/makeup (9).png" alt="Makeup 9">
+          </div>
+        </div>
+        
+        <!-- Nails images -->
+        <div id="nails-gallery" class="brand-gallery">
+          <div class="brand-image">
+            <img src="images/nails (1).png" alt="Nails 1">
+          </div>
+          <div class="brand-image">
+            <img src="images/nails (2).png" alt="Nails 2">
+          </div>
+          <div class="brand-image">
+            <img src="images/nails (3).png" alt="Nails 3">
+          </div>
+          <div class="brand-image">
+            <img src="images/nails (4).png" alt="Nails 4">
+          </div>
+          <div class="brand-image">
+            <img src="images/nails (5).png" alt="Nails 5">
+          </div>
+          <div class="brand-image">
+            <img src="images/nails (6).png" alt="Nails 6">
+          </div>
+        </div>
+        
+        <!-- Hair images -->
+        <div id="hair-gallery" class="brand-gallery">
+          <div class="brand-image">
+            <img src="images/hair (1).png" alt="Hair 1">
+          </div>
+          <div class="brand-image">
+            <img src="images/hair (2).png" alt="Hair 2">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Brand Image Modal -->
+  <div id="brand-image-modal" class="brand-image-modal">
+    <div class="brand-modal-content">
+      <button class="brand-modal-close" onclick="closeBrandImageModal()">&times;</button>
+      <img id="brand-modal-image" src="" alt="">
+    </div>
+  </div>
+
+  <!-- SECTION 7 – About -->
   <section id="about" class="section about">
     <div class="about-container">
       <div class="about-header">
@@ -162,19 +345,19 @@
       </div>
             <div class="stats">
         <div class="stat-item">
-          <h3>5920+</h3>
+          <h3><span class="stat-number" data-target="5920">0</span>+</h3>
           <p>Instagram Followers</p>
         </div>
         <div class="stat-item">
-          <h3>98%</h3>
+          <h3><span class="stat-number" data-target="98">0</span>%</h3>
           <p>US Based Community</p>
         </div>
         <div class="stat-item">
-          <h3>12.56%</h3>
+          <h3><span class="stat-number" data-target="12.56" data-decimal="true">0</span>%</h3>
           <p>Engagement Rate</p>
         </div>
         <div class="stat-item">
-          <h3>36.3K</h3>
+          <h3><span class="stat-number" data-target="36.3" data-decimal="true">0</span>K</h3>
           <p>Monthly Reach</p>
         </div>
       </div>
@@ -261,11 +444,11 @@
   </section>
 
 
-  <footer class="footer">
-    <div class="footer-content">
-      <p>&copy; 2025 Built by The Free Website Wizards</p>
-    </div>
-  </footer>
+ <footer class="footer">
+  <div class="footer-content">
+    <p>&copy; 2025 Built by <a href="https://thefreewebsitewizards.com/?fbclid=PAZXh0bgNhZW0CMTEAAad0Jm-GNlXnPPJ1LVG1DBVBoUGdRHC5m3FFwUqGHjUfujAnDPDhsINN8mAv1A_aem_owWh2qpkEErFPYCqV9cPEg" target="_blank" rel="noopener noreferrer" style="color: var(--light); text-decoration: none; font-weight: bold;">The Free Website Wizards</a></p>
+  </div>
+</footer>
 
   <script src="script.js" defer></script>
 </body>

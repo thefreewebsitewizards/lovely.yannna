@@ -197,6 +197,181 @@ class AccessibilityEnhancer {
   }
 }
 
+/* ---------- VIDEO MODAL FUNCTIONALITY ---------- */
+function openVideoModal(videoSrc) {
+    // Pause all event videos to reduce lag
+    const allEventVideos = document.querySelectorAll('.event-item video');
+    allEventVideos.forEach(video => {
+        video.pause();
+    });
+    
+    const modal = document.getElementById('videoModal');
+    const modalVideo = document.getElementById('modalVideo');
+    
+    modalVideo.src = videoSrc;
+    modal.style.display = 'flex';
+    modalVideo.play();
+}
+
+function closeVideoModal() {
+    const modal = document.getElementById('videoModal');
+    const modalVideo = document.getElementById('modalVideo');
+    
+    modal.style.display = 'none';
+    modalVideo.pause();
+    modalVideo.src = '';
+    
+    // Resume playing visible event videos
+    const allEventVideos = document.querySelectorAll('.event-item video');
+    allEventVideos.forEach(video => {
+        const rect = video.getBoundingClientRect();
+        const isVisible = rect.top < window.innerHeight && rect.bottom > 0;
+        if (isVisible) {
+            video.play().catch(e => console.log('Video resume failed:', e));
+        }
+    });
+}
+
+// Close modal when clicking outside the video
+document.addEventListener('click', (e) => {
+  const modal = document.getElementById('videoModal');
+  if (e.target === modal) {
+    closeVideoModal();
+  }
+});
+
+// Close modal with Escape key
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') {
+    closeVideoModal();
+  }
+});
+
+/* ---------- BRAND SHOOT GALLERY FUNCTIONALITY ---------- */
+function initializeBrandShoot() {
+    const buttons = document.querySelectorAll('.brand-btn');
+    const galleries = document.querySelectorAll('.brand-gallery');
+    
+    buttons.forEach(button => {
+        button.addEventListener('click', function() {
+            const target = this.getAttribute('data-target');
+            
+            // Remove active class from all buttons
+            buttons.forEach(btn => btn.classList.remove('active'));
+            
+            // Add active class to clicked button
+            this.classList.add('active');
+            
+            // Hide all galleries
+            galleries.forEach(gallery => {
+                gallery.classList.remove('active');
+            });
+            
+            // Show target gallery immediately
+            const targetGallery = document.getElementById(target);
+            if (targetGallery) {
+                targetGallery.classList.add('active');
+                
+                // Adjust container height based on gallery type
+                const galleryContainer = document.querySelector('.brand-shoot-gallery');
+                if (target === 'hair-gallery') {
+                    galleryContainer.style.minHeight = '400px';
+                } else {
+                    galleryContainer.style.minHeight = '600px';
+                }
+            }
+        });
+    });
+    
+    // Add click event listeners to all brand images using event delegation
+     const brandShootSection = document.querySelector('.brand-shoot');
+     if (brandShootSection) {
+         brandShootSection.addEventListener('click', function(e) {
+             if (e.target.matches('.brand-image img')) {
+                 openBrandImageModal(e.target.src, e.target.alt);
+             }
+         });
+     }
+    
+    // Show makeup gallery by default
+    if (buttons.length > 0) {
+        buttons[0].click();
+    }
+}
+
+/* ---------- BRAND IMAGE MODAL FUNCTIONALITY ---------- */
+function openBrandImageModal(imageSrc, imageAlt) {
+    const modal = document.getElementById('brand-image-modal');
+    const modalImage = document.getElementById('brand-modal-image');
+    
+    modalImage.src = imageSrc;
+    modalImage.alt = imageAlt;
+    modal.classList.add('active');
+    
+    // Prevent body scrolling when modal is open
+    document.body.style.overflow = 'hidden';
+}
+
+function closeBrandImageModal() {
+    const modal = document.getElementById('brand-image-modal');
+    modal.classList.remove('active');
+    
+    // Restore body scrolling
+    document.body.style.overflow = 'auto';
+}
+
+// Close modal when clicking outside the image
+document.addEventListener('click', (e) => {
+    const modal = document.getElementById('brand-image-modal');
+    if (e.target === modal) {
+        closeBrandImageModal();
+    }
+});
+
+// Close modal with Escape key
+document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+        closeBrandImageModal();
+    }
+});
+
+/* ---------- STATS COUNT-UP ANIMATION ---------- */
+function initializeStatsCountUp() {
+    const statsNumbers = document.querySelectorAll('.stat-number');
+    
+    const statsObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                const target = entry.target;
+                const finalValue = parseFloat(target.getAttribute('data-target'));
+                const isDecimal = target.hasAttribute('data-decimal');
+                animateCountUp(target, finalValue, isDecimal);
+                statsObserver.unobserve(target);
+            }
+        });
+    }, {
+        threshold: 0.5
+    });
+    
+    statsNumbers.forEach(stat => {
+        statsObserver.observe(stat);
+    });
+}
+
+function animateCountUp(element, target, isDecimal = false) {
+    let current = 0;
+    const increment = target / 60; // Adjust speed by changing divisor
+    const timer = setInterval(() => {
+        current += increment;
+        if (current >= target) {
+            element.textContent = isDecimal ? target.toFixed(2) : target;
+            clearInterval(timer);
+        } else {
+            element.textContent = isDecimal ? current.toFixed(2) : Math.floor(current);
+        }
+    }, 25); // Update every 25ms
+}
+
 /* ---------- INITIALIZATION ---------- */
 document.addEventListener('DOMContentLoaded', () => {
   // Initialize all modules
@@ -205,6 +380,8 @@ document.addEventListener('DOMContentLoaded', () => {
   new SmoothScroll();
   new PerformanceOptimizer();
   new AccessibilityEnhancer();
+  initializeBrandShoot();
+  initializeStatsCountUp();
 
   // Add loading complete class for CSS animations
   document.body.classList.add('loaded');
